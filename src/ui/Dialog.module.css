@@ -1,0 +1,4 @@
+.dialog { width: min(28rem, calc(100vw - 2 * var(--e4))); max-height: calc(100dvh - 2 * var(--e5)); padding: 0; overflow: auto; color: var(--texto); background: var(--superficie); border: 1px solid var(--linea); border-radius: calc(var(--redondo) * 1.5); }
+.dialog::backdrop { background: var(--velo); }
+.body { display: grid; gap: var(--e4); padding: var(--e5); }
+.actions { display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; gap: var(--e3); }

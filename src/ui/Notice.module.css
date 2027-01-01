@@ -1,0 +1,6 @@
+.notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e3); align-items: start; padding: var(--e3) var(--e4); border-radius: var(--redondo); color: var(--texto); }
+.mark { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid currentColor; border-radius: 50%; font-weight: 700; line-height: 1; }
+.info { background: var(--fondo-info); } .info .mark { color: var(--acento); }
+.warning { background: var(--fondo-aviso); }
+.error { background: var(--fondo-error); } .error .mark { color: var(--error); }
+.success { background: var(--fondo-bien); } .success .mark { color: var(--bien); }
