@@ -1,0 +1,8 @@
+.field { display: grid; gap: var(--e1); min-width: 0; }
+.field label { font-weight: 600; }
+.hint { color: var(--texto-suave); font-size: var(--t-chico); }
+.input { width: 100%; min-height: var(--toque); padding: var(--e2) var(--e3); font-size: max(1rem, 16px); background: var(--superficie); border: 1px solid var(--borde-campo); border-radius: var(--redondo); }
+textarea.input { resize: vertical; }
+.input[aria-invalid='true'] { border: 2px solid var(--error); }
+.error { color: var(--error); font-weight: 600; }
+.error:empty { display: none; }

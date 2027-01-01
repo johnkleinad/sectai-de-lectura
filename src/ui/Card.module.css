@@ -1,0 +1,3 @@
+.card { display: grid; gap: var(--e3); padding: var(--e5) var(--e4); background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--redondo); min-width: 0; }
+.card ul { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--e2); }
+.card li::marker { color: var(--marca); }

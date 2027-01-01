@@ -1,0 +1,16 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e1);
+  min-height: var(--toque); min-width: var(--toque); padding: var(--e2) var(--e5);
+  border: 2px solid transparent; border-radius: 999px;
+  font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+  touch-action: manipulation;
+}
+.primary { background: var(--marca); color: var(--sobre-marca); }
+.primary:active { background: var(--marca-presionada); }
+.secondary { background: var(--superficie); color: var(--texto); border-color: var(--borde-campo); }
+.quiet { background: transparent; color: var(--acento); padding-inline: var(--e3); }
+.danger { background: var(--error); color: var(--sobre-error); }
+.secondary:active, .quiet:active { background: var(--fondo-info); }
+.wide { width: 100%; }
+.button:disabled, .button[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; }
+.dots { width: 1em; }

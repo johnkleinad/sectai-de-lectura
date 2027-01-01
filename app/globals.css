@@ -1,0 +1,114 @@
+/* Único lugar para colores, letras y espacios. Los componentes solo usan estas variables. */
+:root {
+  color-scheme: light;
+  --fondo: #f8f3f7;
+  --banda: #f5a300;       /* franja del título y barra del teléfono */
+  --sobre-banda: #1d1320;
+  --superficie: #ffffff;
+  --texto: #1d1320;
+  --texto-suave: #5f5163;
+  --linea: #e4d8e0;
+  --borde-campo: #8a7a8e;
+  --marca: #f5a300;
+  --marca-presionada: #dd9200;
+  --sobre-marca: #1d1320;
+  --acento: #6b1f52;
+  --error: #a8201a;
+  --sobre-error: #ffffff;
+  --fondo-error: #fdecea;
+  --fondo-aviso: #fff0cc;
+  --fondo-bien: #e6f4ea;
+  --bien: #1c6434;
+  --fondo-info: #f4e9f0;
+  --velo: rgb(29 19 32 / 0.55);
+
+  --letra: var(--fuente-texto, system-ui), system-ui, sans-serif;
+  --letra-titulo: var(--fuente-titulo, Georgia), Georgia, serif;
+  --t-chico: 0.875rem;
+  --t-normal: 1rem;      /* 16 píxeles: con menos, el iPhone acerca la página al tocar un campo */
+  --t-grande: 1.25rem;
+  --t-titulo: 1.75rem;
+
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --toque: 2.75rem;      /* 44 píxeles */
+  --redondo: 0.75rem;
+  --ancho: 40rem;
+  --alto-nav: 4rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fondo: #170d19;
+    --banda: #43173a;
+    --sobre-banda: #ffcf70;
+    --superficie: #241628;
+    --texto: #f7eef5;
+    --texto-suave: #c3b2c4;
+    --linea: #41304a;
+    --borde-campo: #9a879d;
+    --marca: #f5a300;
+    --marca-presionada: #ffb92e;
+    --sobre-marca: #1d1320;
+    --acento: #f3b6dd;
+    --error: #ffb4ab;
+    --sobre-error: #3b0906;
+    --fondo-error: #47191a;
+    --fondo-aviso: #42300a;
+    --fondo-bien: #15391f;
+    --bien: #9fdcb0;
+    --fondo-info: #3a2340;
+    --velo: rgb(0 0 0 / 0.65);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* El margen de abajo evita que la barra tape el campo o botón que recibe el foco. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-block: var(--e4) calc(var(--alto-nav) + env(safe-area-inset-bottom) + var(--e4)); }
+body:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 var(--t-normal) / 1.5 var(--letra);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--letra-titulo); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: var(--t-titulo); }
+h2 { font-size: var(--t-grande); }
+a { color: var(--acento); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+main {
+  display: grid;
+  gap: var(--e5);
+  align-content: start;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: calc(var(--e5) + env(safe-area-inset-top)) var(--e4) calc(var(--alto-nav) + env(safe-area-inset-bottom) + var(--e5));
+}
+main:focus { outline: none; }
+/* La franja llega a los dos lados de la pantalla sin provocar desplazamiento horizontal. */
+main > h1:first-child {
+  margin-top: calc(-1 * (var(--e5) + env(safe-area-inset-top)));
+  padding-block: calc(var(--e6) + env(safe-area-inset-top)) var(--e5);
+  background: var(--banda); color: var(--sobre-banda);
+  box-shadow: 0 0 0 100vmax var(--banda); clip-path: inset(0 -100vmax);
+}
+.saltar { position: absolute; left: var(--e4); top: -6rem; z-index: 2; padding: var(--e3) var(--e4); background: var(--superficie); border-radius: var(--redondo); }
+.saltar:focus { top: var(--e4); }
+
+@media (min-width: 60rem) {
+  body { padding-left: 14rem; }
+  main { padding-bottom: var(--e6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
