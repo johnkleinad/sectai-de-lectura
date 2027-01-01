@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "db": "bash db/local.sh",
+    "seed": "tsx db/seed.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
